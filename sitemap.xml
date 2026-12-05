@@ -1,16 +1,138 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
   <url>
     <loc>https://acbb.site/</loc>
   </url>
-
   <url>
-    <loc>https://acbb.site/family/papilionidae.html</loc>
+    <loc>https://acbb.site/complete-checklist.html</loc>
   </url>
-
   <url>
-    <loc>https://acbb.site/family/pieridae.html</loc>
+    <loc>https://acbb.site/Families/papilionidae.html</loc>
   </url>
-
+  <url>
+    <loc>https://acbb.site/Families/pieridae.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/Families/nymphalidae.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/Families/riodinidae.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/Families/lycaenidae.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/Families/hesperiidae.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/atrophaneura-aidoneus.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/atrophaneura-varuna-astorion.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/graphium-agamemnon-agamemnon.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/graphium-albociliatus.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/graphium-arycles.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/graphium-doson-axion.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/graphium-eurypylus-cheronus.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/graphium-macareus.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/graphium-megarus-megarus.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/graphium-nomius.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/graphium-sarpedon-sarpedon.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/graphium-xenocles-xenocles.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/lamproptera-curius-curius.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/losaria-coon.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/pachliopta-aristolochiae-aristolochiae.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/pachliopta-hector.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/papilio-agenor.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/papilio-bianor-gladiator.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/papilio-castor-castor.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/papilio-chaon.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/papilio-clytia.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/papilio-crino.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/papilio-demoleus-demoleus.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/papilio-elephenor.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/papilio-helenus-helenus.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/papilio-paradoxa.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/papilio-paris-paris.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/papilio-polytes-romulus.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/papilio-protenor-euprotenor.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/pathysa-antipathes-pompilius.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/troides-aeacus-aeacus.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/pap/troides-helena-cerberus.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/rio/rs/abisara-bifasciata.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/rio/rs/abisara-echerius-suffusa.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/rio/rs/abisara-neophron.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/rio/rs/taxila-haquinus-fasciata.html</loc>
+  </url>
+  <url>
+    <loc>https://acbb.site/species/rio/rs/zemeros-flegyas-flegyas.html</loc>
+  </url>
 </urlset>

@@ -1,231 +1,744 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-root="">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Checklist of Butterflies of Bangladesh</title>
+  <meta name="description" content="A Checklist of Butterflies of Bangladesh (ACBB): an academic reference database cataloguing 382 butterfly species recorded in Bangladesh across six families, with photographs, distribution maps and literature records.">
+  <link rel="canonical" href="https://acbb.site/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="A Checklist of Butterflies of Bangladesh">
+  <meta property="og:title" content="A Checklist of Butterflies of Bangladesh">
+  <meta property="og:description" content="A Checklist of Butterflies of Bangladesh (ACBB): an academic reference database cataloguing 382 butterfly species recorded in Bangladesh across six families, with photographs, distribution maps and literature records.">
+  <meta property="og:url" content="https://acbb.site/">
+  <meta name="theme-color" content="#1B4332">
   <link rel="icon" type="image/png" sizes="32x32" href="images/home/favi.png">
   <link rel="icon" type="image/png" sizes="16x16" href="images/home/favi.png">
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=1000">
-  <title>A Checklist of Butterflies of Bangladesh</title>
-  <link rel="stylesheet" href="assets/site.css">
-  <style>
-    :root{
-      --bg:#6f0d0d;          /* maroon */
-      --accent:#ffd200;      /* yellow subtitle */
-      --white:#ffffff;
-      --text:#111;
-      --cream:#f5e6c8;
-      --border:#111;
-    }
-
-    *{ box-sizing:border-box; }
-
-    body{
-      margin:0;
-      font-family:"Georgia","Times New Roman",serif;
-      background:var(--bg);
-      color:#fff;
-      overflow-x: hidden; 
-    }
-
-    /* ===== HEADER BAR ===== */
-    .topbar{
-      padding: 14px 40px 10px;
-      text-align:center;
-      border-bottom: 2px solid #000;
-    }
-    .topbar h1{
-      margin:0;
-      font-style: italic;
-      font-weight: 700;
-      font-size: 22px;
-      line-height: 1.15;
-      color:#fff;
-    }
-    .topbar p{
-      margin: 4px 0 0;
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    /* ===== MAIN AREA ===== */
-    .main{
-      display:flex;
-      align-items:stretch;
-      min-height: calc(100vh - 112px); 
-      border-bottom: 2px solid #000;
-    }
-
-    .content{
-      flex:1;
-      background: var(--white);
-      padding: 22px 24px;
-    }
-
-/* UPDATED: Dynamic Grid for 2 to 6 photos */
-.home-photos {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center; /* Centers photos if there are only 1 or 2 */
-  gap: 15px;
-  padding-top: 30px;
-}
-
-.photo-card {
-  /* This 'flex' rule makes 2 photos grow to fill the space */
-  flex: 1 1 260px; 
-  /* Limits how large 2 photos can get so they don't look huge */
-  max-width: 380px; 
-  text-align: center;
-  color: var(--text);
-  font-family: system-ui, -apple-system, sans-serif;
-  background: #fff;
-  border: 1px solid #000;
-  padding: 4px;
-  margin-bottom: 20px;
-}
-
-.photo-card img {
-  width: 100%;
-  height: auto;
-  max-height: 250px; /* Adjust this to control vertical height */
-  object-fit: cover;
-  border: 1px solid #000;
-  display: block;
-}
-
-    .photo-cap{ margin-top: 6px; }
-
-    /* Right sidebar index */
-    .sidebar{
-      width: 140px;
-      padding: 30px 4px;
-      background: var(--bg);
-      border-left: 2px solid #000;
-    }
-
-    .sidebar h2{
-      margin: 34px 0 14px 12px;
-      text-align:left;
-      font-family: system-ui, -apple-system, Segoe UI, Arial, sans-serif;
-      letter-spacing: 3px;
-      font-size: 16px;
-      font-weight: 900;
-    }
-
-    .nav{
-      list-style:none;
-      margin:0;
-      padding-left:12px;
-      font-family: system-ui, -apple-system, Segoe UI, Arial, sans-serif;
-      font-size: 14px;
-      line-height: 1.35;
-      font-weight: 700;
-    }
-
-    .nav li{
-      display:flex;
-      gap:10px;
-      align-items:baseline;
-      margin: 2px 0;
-    }
-
-    .nav li::before{
-      content:"·";
-      font-size:16px;
-      opacity:.95;
-    }
-
-    .nav a{ color:#fff; text-decoration:none; }
-    .nav a:hover{ text-decoration:underline; }
-
-    /* ===== FOOTER BAR ===== */
-    .footer{
-      background: var(--bg);
-      border-top: 2px solid #000;
-      padding: 14px 12px 16px;
-      text-align:center;
-      font-family: system-ui, -apple-system, Segoe UI, Arial, sans-serif;
-      font-weight: 700;
-      color: var(--cream);
-    }
-
-    .footer .line1, .footer .line2{ font-size: 14px; }
-
-    /* =========================================================
-       MOBILE RESPONSIVE: PROPORTIONAL SCALING
-    ========================================================== */
-    @media (max-width: 1024px){
-      .page-scale {
-        zoom: 0.95; 
-        -moz-transform: scale(0.95);
-        -moz-transform-origin: 0 0;
-      }
-    }
-
-    @media (max-width: 760px){
-      .page-scale {
-        zoom: 0.85; 
-        -moz-transform: scale(0.85);
-        -moz-transform-origin: 0 0;
-      }
-    }
-
-    @media (max-width: 480px){
-      .page-scale {
-        zoom: 0.70; 
-        -moz-transform: scale(0.70);
-        -moz-transform-origin: 0 0;
-      }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/acbb.css">
+  <script src="assets/search-index.js" defer></script>
 </head>
-
-<body>
-  <div class="page-scale">
-
-    <header class="topbar">
-      <h1>A Checklist of Butterflies of Bangladesh</h1>
-      <p>An academic reference website listing butterfly species recorded in Bangladesh</p>
-    </header>
-
-        <div class="main">
-      <section class="content">
-        <div class="home-photos">
-                   
-          <div class="photo-card">
-            <img src="images/home/003.jpg" alt="Species 3">
-            <div class="photo-cap">Grass Yellow Puddling</div>
-          </div>
-        
-          <div class="photo-card">
-            <img src="images/home/004.jpg" alt="Species 4">
-            <div class="photo-cap">Common Jester Nectering</div>
-          </div>
-
-      </section>
-
-      <aside class="sidebar">
-        <h2>INDEX</h2>
-        <ul class="nav">
-          <li><a href="Families/papilionidae.html">Papilionidae</a></li>
-          <li><a href="Families/pieridae.html">Pieridae</a></li>
-          <li><a href="Families/nymphalidae.html">Nymphalidae</a></li>
-          <li><a href="Families/riodinidae.html">Riodinidae</a></li>
-          <li><a href="Families/lycaenidae.html">Lycaenidae</a></li>
-          <li><a href="Families/hesperiidae.html">Hesperiidae</a></li>
-          <li><a href="complete%20checklist.html">Checklist</a></li>
-          <li><a href="butterflies-of-bangladesh-checklist.pdf">PDF 2015</a></li>
-          <li><a href="index.html">Home Page</a></li>
-        </ul>
-      </aside>
+<body class="bg-[#FAFAF9] text-slate-800 font-sans antialiased selection:bg-[#D8F3DC] selection:text-[#1B4332]">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-white focus:text-[#1B4332] focus:shadow-lg">Skip to content</a>
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 no-print">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 sm:h-20">
+      <a href="index.html" class="flex items-center gap-3 group focus:outline-none" aria-label="ACBB home">
+        <div class="w-10 h-10 rounded-xl bg-[#1B4332] flex items-center justify-center shadow-sm group-hover:bg-[#2D6A4F] transition-colors"><svg class="w-6 h-6 text-[#D8F3DC]" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 14C13.5 8.5 7 5 4.5 8.5C2.5 11.3 5.5 15.5 10.5 16.5C6.5 17.5 4.5 21 6.5 23.5C8.5 26 13.5 23 15.5 18.5" fill="currentColor" fill-opacity="0.92"/><path d="M16 14C18.5 8.5 25 5 27.5 8.5C29.5 11.3 26.5 15.5 21.5 16.5C25.5 17.5 27.5 21 25.5 23.5C23.5 26 18.5 23 16.5 18.5" fill="currentColor" fill-opacity="0.92"/><rect x="15.2" y="10" width="1.6" height="12" rx="0.8" fill="#FBBF24"/><path d="M15.5 10L13.5 6.5M16.5 10L18.5 6.5" stroke="#FBBF24" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+        <div class="leading-tight">
+          <span class="block font-display text-base sm:text-lg font-extrabold tracking-tight text-[#1B4332]">ACBB</span>
+          <span class="block text-[11px] sm:text-xs font-medium text-slate-500">Butterflies of Bangladesh</span>
+        </div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Primary navigation">
+        <a href="index.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-[#1B4332] hover:bg-emerald-50 transition-colors">Home</a>
+        <div class="relative" data-dropdown>
+          <button type="button" data-dropdown-btn aria-expanded="false" aria-haspopup="true" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-[#1B4332] hover:bg-emerald-50 transition-colors inline-flex items-center gap-1">Families <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
+          <div data-dropdown-panel class="hidden absolute left-0 mt-2 w-72 rounded-2xl bg-white border border-slate-200 shadow-xl p-2"><a href="Families/papilionidae.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-sm text-slate-700 hover:bg-emerald-50 hover:text-[#1B4332]"><span><span class="font-semibold">Papilionidae</span><span class="block text-xs text-slate-500">Swallowtails</span></span><span class="text-xs font-bold text-[#2D6A4F] bg-emerald-50 rounded-full px-2 py-0.5">32</span></a><a href="Families/pieridae.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-sm text-slate-700 hover:bg-emerald-50 hover:text-[#1B4332]"><span><span class="font-semibold">Pieridae</span><span class="block text-xs text-slate-500">Whites &amp; Yellows</span></span><span class="text-xs font-bold text-[#2D6A4F] bg-emerald-50 rounded-full px-2 py-0.5">27</span></a><a href="Families/nymphalidae.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-sm text-slate-700 hover:bg-emerald-50 hover:text-[#1B4332]"><span><span class="font-semibold">Nymphalidae</span><span class="block text-xs text-slate-500">Brush-footed Butterflies</span></span><span class="text-xs font-bold text-[#2D6A4F] bg-emerald-50 rounded-full px-2 py-0.5">119</span></a><a href="Families/riodinidae.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-sm text-slate-700 hover:bg-emerald-50 hover:text-[#1B4332]"><span><span class="font-semibold">Riodinidae</span><span class="block text-xs text-slate-500">Metalmarks</span></span><span class="text-xs font-bold text-[#2D6A4F] bg-emerald-50 rounded-full px-2 py-0.5">5</span></a><a href="Families/lycaenidae.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-sm text-slate-700 hover:bg-emerald-50 hover:text-[#1B4332]"><span><span class="font-semibold">Lycaenidae</span><span class="block text-xs text-slate-500">Blues &amp; Hairstreaks</span></span><span class="text-xs font-bold text-[#2D6A4F] bg-emerald-50 rounded-full px-2 py-0.5">119</span></a><a href="Families/hesperiidae.html" class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-sm text-slate-700 hover:bg-emerald-50 hover:text-[#1B4332]"><span><span class="font-semibold">Hesperiidae</span><span class="block text-xs text-slate-500">Skippers</span></span><span class="text-xs font-bold text-[#2D6A4F] bg-emerald-50 rounded-full px-2 py-0.5">80</span></a></div>
+        </div>
+        <a href="complete-checklist.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-[#1B4332] hover:bg-emerald-50 transition-colors">Checklist</a>
+        <a href="butterflies-of-bangladesh-checklist.pdf" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-[#1B4332] hover:bg-emerald-50 transition-colors">Checklist PDF</a>
+        <a href="index.html#citation" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-[#1B4332] hover:bg-emerald-50 transition-colors">Citation</a>
+        <a href="#contact" class="ml-2 px-4 py-2 rounded-xl text-sm font-semibold bg-[#1B4332] text-white hover:bg-[#2D6A4F] transition-colors shadow-sm">Contact</a>
+      </nav>
+      <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl text-slate-600 hover:text-[#1B4332] hover:bg-emerald-50 transition-colors">
+        <span data-icon-open><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></span><span data-icon-close class="hidden"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></span>
+      </button>
     </div>
-
-    <footer class="footer">
-      <div class="line1">Your comments are welcome and look forward to hearing from you. E-mail</div>
-      <div class="line2">Copyright © 2015- 2026&nbsp;&nbsp;TR Shihan</div>
-    </footer>
-
   </div>
+  <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-1 shadow-lg max-h-[80vh] overflow-y-auto">
+    <a href="index.html" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-[#1B4332]">Home</a>
+    <div class="px-3 pt-2 text-xs font-bold uppercase tracking-wider text-slate-400">Families</div>
+    <a href="Families/papilionidae.html" class="block pl-6 pr-3 py-2 rounded-xl text-sm text-slate-600 hover:bg-emerald-50 hover:text-[#1B4332]">Papilionidae</a><a href="Families/pieridae.html" class="block pl-6 pr-3 py-2 rounded-xl text-sm text-slate-600 hover:bg-emerald-50 hover:text-[#1B4332]">Pieridae</a><a href="Families/nymphalidae.html" class="block pl-6 pr-3 py-2 rounded-xl text-sm text-slate-600 hover:bg-emerald-50 hover:text-[#1B4332]">Nymphalidae</a><a href="Families/riodinidae.html" class="block pl-6 pr-3 py-2 rounded-xl text-sm text-slate-600 hover:bg-emerald-50 hover:text-[#1B4332]">Riodinidae</a><a href="Families/lycaenidae.html" class="block pl-6 pr-3 py-2 rounded-xl text-sm text-slate-600 hover:bg-emerald-50 hover:text-[#1B4332]">Lycaenidae</a><a href="Families/hesperiidae.html" class="block pl-6 pr-3 py-2 rounded-xl text-sm text-slate-600 hover:bg-emerald-50 hover:text-[#1B4332]">Hesperiidae</a>
+    <a href="complete-checklist.html" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-[#1B4332]">Complete Checklist</a>
+    <a href="butterflies-of-bangladesh-checklist.pdf" target="_blank" rel="noopener" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-[#1B4332]">Checklist PDF (2015)</a>
+    <a href="index.html#citation" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-[#1B4332]">Citation</a>
+    <a href="#contact" class="block mt-2 px-4 py-2.5 rounded-xl text-center text-sm font-semibold bg-[#1B4332] text-white hover:bg-[#2D6A4F]">Contact</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section id="home" class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 bg-gradient-to-b from-emerald-50/70 via-[#FAFAF9] to-[#FAFAF9] border-b border-slate-200/70">
+    <div class="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-[#D8F3DC]/40 blur-3xl"></div>
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-emerald-200/80 shadow-sm mb-6">
+        <span class="w-2 h-2 rounded-full bg-[#2D6A4F]"></span>
+        <span class="text-xs font-semibold tracking-wider uppercase text-[#1B4332]">An Academic Reference Database</span>
+      </div>
+      <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">A Checklist of <span class="text-[#1B4332]">Butterflies</span> of Bangladesh</h1>
+      <p class="mt-5 max-w-2xl mx-auto text-base sm:text-lg text-slate-600 leading-relaxed">An academic reference website listing butterfly species recorded in Bangladesh&mdash;built for researchers, students, conservationists, and field naturalists.</p>
+
+      <div class="mt-8 max-w-2xl mx-auto text-left">
+        <form id="search-form" class="relative flex items-center" action="complete-checklist.html" method="get" role="search" autocomplete="off">
+          <div class="absolute left-4 text-slate-400 pointer-events-none"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></div>
+          <label for="global-search" class="sr-only">Search butterfly species by common name, scientific name, or family</label>
+          <input type="text" id="global-search" name="q" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list"
+            placeholder="Search by name or family..."
+            class="w-full pl-12 pr-28 py-4 rounded-2xl bg-white border border-slate-300/90 shadow-md shadow-slate-200/40 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1B4332] focus:border-transparent transition-all">
+          <div class="absolute right-2 flex items-center gap-1">
+            <button type="button" id="clear-search-btn" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors">Clear</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-[#1B4332] text-white text-xs sm:text-sm font-semibold hover:bg-[#2D6A4F] transition-colors">Search</button>
+          </div>
+          <div id="search-results" role="listbox" class="hidden absolute left-0 right-0 top-full mt-2 z-30 max-h-[26rem] overflow-y-auto rounded-2xl bg-white border border-slate-200 shadow-xl"></div>
+        </form>
+        <p class="mt-2.5 text-xs text-slate-500 text-center">
+          Try:
+          <button type="button" data-quick="Grass Yellow" class="underline hover:text-[#1B4332] mx-1">Grass Yellow</button>&bull;
+          <button type="button" data-quick="Symbrenthia lilaea" class="italic underline hover:text-[#1B4332] mx-1">Symbrenthia lilaea</button>&bull;
+          <button type="button" data-quick="Papilionidae" class="underline hover:text-[#1B4332] mx-1">Papilionidae</button>
+        </p>
+      </div>
+
+      <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a href="#families" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#1B4332] text-white font-semibold text-sm sm:text-base hover:bg-[#2D6A4F] shadow-sm transition-all"><span>Explore Families</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></a>
+        <a href="complete-checklist.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#1B4332] border border-slate-300 font-semibold text-sm sm:text-base hover:border-[#1B4332] hover:bg-emerald-50/50 shadow-sm transition-all"><svg class="w-4 h-4 text-[#2D6A4F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg><span>Complete Checklist</span></a>
+        <a href="butterflies-of-bangladesh-checklist.pdf" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#1B4332] border border-slate-300 font-semibold text-sm sm:text-base hover:border-[#1B4332] hover:bg-emerald-50/50 shadow-sm transition-all"><svg class="w-4 h-4 text-[#2D6A4F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg><span>Download Checklist PDF (2015)</span></a>
+      </div>
+
+      <div class="mt-12 sm:mt-14 grid grid-cols-3 gap-2.5 sm:gap-4 max-w-3xl mx-auto">
+        <div class="bg-white rounded-2xl p-3 sm:p-5 border border-slate-200/80 shadow-sm"><div class="font-display text-lg sm:text-3xl font-extrabold text-[#1B4332]">6</div><div class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Taxonomic Families</div></div>
+        <div class="bg-white rounded-2xl p-3 sm:p-5 border border-slate-200/80 shadow-sm"><div class="font-display text-lg sm:text-3xl font-extrabold text-[#1B4332]">382</div><div class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Listed Species</div></div>
+        <div class="bg-white rounded-2xl p-3 sm:p-5 border border-slate-200/80 shadow-sm"><div class="font-display text-lg sm:text-3xl font-extrabold text-[#2D6A4F]">2015&ndash;2026</div><div class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Active Reference</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAMILIES -->
+  <section id="families" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-[#2D6A4F]">Taxonomic Index</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Explore by Butterfly Family</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">Open any family to browse its checklist table. Species with their own page lead to photographs, recorded places, distribution maps and literature records.</p>
+      </div>
+      <a href="complete-checklist.html" class="self-start md:self-auto px-4 py-2 rounded-xl text-sm font-semibold text-[#1B4332] bg-emerald-50 hover:bg-[#D8F3DC] transition-colors">View Complete Checklist</a>
+    </div>
+    <div id="families-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <a href="Families/papilionidae.html" class="group text-left bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-[#1B4332]">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-16 h-16 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center justify-center"><svg class="w-12 h-12 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M49 42 C38 16, 10 10, 7 28 C4 42, 22 50, 44 48 Z" fill="#1E293B"/><path d="M47 48 C28 49, 14 62, 24 72 C32 79, 44 70, 48 54 Z" fill="#334155"/><path d="M51 42 C62 16, 90 10, 93 28 C96 42, 78 50, 56 48 Z" fill="#1E293B"/><path d="M53 48 C72 49, 86 62, 76 72 C68 79, 56 70, 52 54 Z" fill="#334155"/><path d="M35 68 L30 82 L39 74 Z" fill="#1E293B"/><path d="M65 68 L70 82 L61 74 Z" fill="#1E293B"/><ellipse cx="26" cy="35" rx="7" ry="4" transform="rotate(-25 26 35)" fill="#FBBF24" opacity="0.88"/><ellipse cx="74" cy="35" rx="7" ry="4" transform="rotate(25 74 35)" fill="#FBBF24" opacity="0.88"/><circle cx="33" cy="60" r="3.5" fill="#FBBF24" opacity="0.88"/><circle cx="67" cy="60" r="3.5" fill="#FBBF24" opacity="0.88"/><ellipse cx="50" cy="49" rx="2.6" ry="15" fill="#0F172A"/><path d="M49 34 Q44 22 39 19" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/><path d="M51 34 Q56 22 61 19" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/><circle cx="39" cy="19" r="1.4" fill="#0F172A"/><circle cx="61" cy="19" r="1.4" fill="#0F172A"/></svg></div>
+              <span class="text-xs font-bold text-[#1B4332] bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">32 Species</span>
+            </div>
+            <h3 class="font-display text-xl font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Papilionidae</h3>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[#2D6A4F] mt-0.5">Swallowtails</div>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Large, striking butterflies often featuring tail-like hindwing extensions.</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3 text-xs font-bold text-[#1B4332]">
+            <span class="text-xs text-slate-500">32 species pages</span>
+            <span class="inline-flex items-center gap-1 shrink-0">View list <span class="group-hover:translate-x-1 transition-transform">&rarr;</span></span>
+          </div>
+        </a>
+        <a href="Families/pieridae.html" class="group text-left bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-[#1B4332]">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-16 h-16 rounded-2xl bg-amber-50/60 border border-slate-200/70 flex items-center justify-center"><svg class="w-12 h-12 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M49 42 C38 16, 10 10, 7 28 C4 42, 22 50, 44 48 Z" fill="#EAB308"/><path d="M47 48 C28 49, 14 62, 24 72 C32 79, 44 70, 48 54 Z" fill="#FACC15"/><path d="M51 42 C62 16, 90 10, 93 28 C96 42, 78 50, 56 48 Z" fill="#EAB308"/><path d="M53 48 C72 49, 86 62, 76 72 C68 79, 56 70, 52 54 Z" fill="#FACC15"/><ellipse cx="26" cy="35" rx="7" ry="4" transform="rotate(-25 26 35)" fill="#1E293B" opacity="0.88"/><ellipse cx="74" cy="35" rx="7" ry="4" transform="rotate(25 74 35)" fill="#1E293B" opacity="0.88"/><circle cx="33" cy="60" r="3.5" fill="#1E293B" opacity="0.88"/><circle cx="67" cy="60" r="3.5" fill="#1E293B" opacity="0.88"/><ellipse cx="50" cy="49" rx="2.6" ry="15" fill="#0F172A"/><path d="M49 34 Q44 22 39 19" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/><path d="M51 34 Q56 22 61 19" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/><circle cx="39" cy="19" r="1.4" fill="#0F172A"/><circle cx="61" cy="19" r="1.4" fill="#0F172A"/></svg></div>
+              <span class="text-xs font-bold text-[#1B4332] bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">27 Species</span>
+            </div>
+            <h3 class="font-display text-xl font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Pieridae</h3>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[#2D6A4F] mt-0.5">Whites &amp; Yellows</div>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Predominantly white, yellow, or orange wings with dark marginal borders.</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3 text-xs font-bold text-[#1B4332]">
+            <span class="text-xs text-slate-400">Checklist table</span>
+            <span class="inline-flex items-center gap-1 shrink-0">View list <span class="group-hover:translate-x-1 transition-transform">&rarr;</span></span>
+          </div>
+        </a>
+        <a href="Families/nymphalidae.html" class="group text-left bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-[#1B4332]">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-16 h-16 rounded-2xl bg-orange-50/60 border border-slate-200/70 flex items-center justify-center"><svg class="w-12 h-12 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M49 42 C38 16, 10 10, 7 28 C4 42, 22 50, 44 48 Z" fill="#C2410C"/><path d="M47 48 C28 49, 14 62, 24 72 C32 79, 44 70, 48 54 Z" fill="#EA580C"/><path d="M51 42 C62 16, 90 10, 93 28 C96 42, 78 50, 56 48 Z" fill="#C2410C"/><path d="M53 48 C72 49, 86 62, 76 72 C68 79, 56 70, 52 54 Z" fill="#EA580C"/><ellipse cx="26" cy="35" rx="7" ry="4" transform="rotate(-25 26 35)" fill="#FEF3C7" opacity="0.88"/><ellipse cx="74" cy="35" rx="7" ry="4" transform="rotate(25 74 35)" fill="#FEF3C7" opacity="0.88"/><circle cx="33" cy="60" r="3.5" fill="#FEF3C7" opacity="0.88"/><circle cx="67" cy="60" r="3.5" fill="#FEF3C7" opacity="0.88"/><ellipse cx="50" cy="49" rx="2.6" ry="15" fill="#0F172A"/><path d="M49 34 Q44 22 39 19" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/><path d="M51 34 Q56 22 61 19" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/><circle cx="39" cy="19" r="1.4" fill="#0F172A"/><circle cx="61" cy="19" r="1.4" fill="#0F172A"/></svg></div>
+              <span class="text-xs font-bold text-[#1B4332] bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">119 Species</span>
+            </div>
+            <h3 class="font-display text-xl font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Nymphalidae</h3>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[#2D6A4F] mt-0.5">Brush-footed Butterflies</div>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">The largest family, characterized by reduced forelegs and bold wing patterns.</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3 text-xs font-bold text-[#1B4332]">
+            <span class="text-xs text-slate-400">Checklist table</span>
+            <span class="inline-flex items-center gap-1 shrink-0">View list <span class="group-hover:translate-x-1 transition-transform">&rarr;</span></span>
+          </div>
+        </a>
+        <a href="Families/riodinidae.html" class="group text-left bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-[#1B4332]">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-16 h-16 rounded-2xl bg-stone-100/70 border border-slate-200/70 flex items-center justify-center"><svg class="w-12 h-12 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M49 42 C38 16, 10 10, 7 28 C4 42, 22 50, 44 48 Z" fill="#7C2D12"/><path d="M47 48 C28 49, 14 62, 24 72 C32 79, 44 70, 48 54 Z" fill="#9A3412"/><path d="M51 42 C62 16, 90 10, 93 28 C96 42, 78 50, 56 48 Z" fill="#7C2D12"/><path d="M53 48 C72 49, 86 62, 76 72 C68 79, 56 70, 52 54 Z" fill="#9A3412"/><circle cx="24" cy="36" r="3.2" fill="#FDE68A" opacity="0.92"/><circle cx="76" cy="36" r="3.2" fill="#FDE68A" opacity="0.92"/><circle cx="30" cy="58" r="2.6" fill="#FDE68A" opacity="0.88"/><circle cx="70" cy="58" r="2.6" fill="#FDE68A" opacity="0.88"/><ellipse cx="50" cy="49" rx="2.6" ry="15" fill="#0F172A"/><path d="M49 34 Q44 22 39 19" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/><path d="M51 34 Q56 22 61 19" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/><circle cx="39" cy="19" r="1.4" fill="#0F172A"/><circle cx="61" cy="19" r="1.4" fill="#0F172A"/></svg></div>
+              <span class="text-xs font-bold text-[#1B4332] bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">5 Species</span>
+            </div>
+            <h3 class="font-display text-xl font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Riodinidae</h3>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[#2D6A4F] mt-0.5">Metalmarks</div>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Compact forest-edge species marked with distinct metallic or pale spots.</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3 text-xs font-bold text-[#1B4332]">
+            <span class="text-xs text-slate-500">5 species pages</span>
+            <span class="inline-flex items-center gap-1 shrink-0">View list <span class="group-hover:translate-x-1 transition-transform">&rarr;</span></span>
+          </div>
+        </a>
+        <a href="Families/lycaenidae.html" class="group text-left bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-[#1B4332]">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-16 h-16 rounded-2xl bg-sky-50/60 border border-slate-200/70 flex items-center justify-center"><svg class="w-12 h-12 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M49 42 C38 16, 10 10, 7 28 C4 42, 22 50, 44 48 Z" fill="#0284C7"/><path d="M47 48 C28 49, 14 62, 24 72 C32 79, 44 70, 48 54 Z" fill="#38BDF8"/><path d="M51 42 C62 16, 90 10, 93 28 C96 42, 78 50, 56 48 Z" fill="#0284C7"/><path d="M53 48 C72 49, 86 62, 76 72 C68 79, 56 70, 52 54 Z" fill="#38BDF8"/><circle cx="24" cy="36" r="3.2" fill="#FFFFFF" opacity="0.92"/><circle cx="76" cy="36" r="3.2" fill="#FFFFFF" opacity="0.92"/><circle cx="30" cy="58" r="2.6" fill="#FFFFFF" opacity="0.88"/><circle cx="70" cy="58" r="2.6" fill="#FFFFFF" opacity="0.88"/><ellipse cx="50" cy="49" rx="2.6" ry="15" fill="#0F172A"/><path d="M49 34 Q44 22 39 19" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/><path d="M51 34 Q56 22 61 19" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/><circle cx="39" cy="19" r="1.4" fill="#0F172A"/><circle cx="61" cy="19" r="1.4" fill="#0F172A"/></svg></div>
+              <span class="text-xs font-bold text-[#1B4332] bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">119 Species</span>
+            </div>
+            <h3 class="font-display text-xl font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Lycaenidae</h3>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[#2D6A4F] mt-0.5">Blues &amp; Hairstreaks</div>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Small, delicate butterflies with iridescent blues, whites, and fine markings.</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3 text-xs font-bold text-[#1B4332]">
+            <span class="text-xs text-slate-400">Checklist table</span>
+            <span class="inline-flex items-center gap-1 shrink-0">View list <span class="group-hover:translate-x-1 transition-transform">&rarr;</span></span>
+          </div>
+        </a>
+        <a href="Families/hesperiidae.html" class="group text-left bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-[#1B4332]">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-16 h-16 rounded-2xl bg-neutral-100/70 border border-slate-200/70 flex items-center justify-center"><svg class="w-12 h-12 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M49 42 C38 16, 10 10, 7 28 C4 42, 22 50, 44 48 Z" fill="#57534E"/><path d="M47 48 C28 49, 14 62, 24 72 C32 79, 44 70, 48 54 Z" fill="#78716C"/><path d="M51 42 C62 16, 90 10, 93 28 C96 42, 78 50, 56 48 Z" fill="#57534E"/><path d="M53 48 C72 49, 86 62, 76 72 C68 79, 56 70, 52 54 Z" fill="#78716C"/><ellipse cx="26" cy="35" rx="7" ry="4" transform="rotate(-25 26 35)" fill="#FDE047" opacity="0.88"/><ellipse cx="74" cy="35" rx="7" ry="4" transform="rotate(25 74 35)" fill="#FDE047" opacity="0.88"/><circle cx="33" cy="60" r="3.5" fill="#FDE047" opacity="0.88"/><circle cx="67" cy="60" r="3.5" fill="#FDE047" opacity="0.88"/><ellipse cx="50" cy="49" rx="2.6" ry="15" fill="#0F172A"/><path d="M49 34 Q44 22 39 19" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/><path d="M51 34 Q56 22 61 19" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/><circle cx="39" cy="19" r="1.4" fill="#0F172A"/><circle cx="61" cy="19" r="1.4" fill="#0F172A"/></svg></div>
+              <span class="text-xs font-bold text-[#1B4332] bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">80 Species</span>
+            </div>
+            <h3 class="font-display text-xl font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Hesperiidae</h3>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[#2D6A4F] mt-0.5">Skippers</div>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Fast, darting flyers with stout bodies and hooked antennae tips.</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3 text-xs font-bold text-[#1B4332]">
+            <span class="text-xs text-slate-400">Checklist table</span>
+            <span class="inline-flex items-center gap-1 shrink-0">View list <span class="group-hover:translate-x-1 transition-transform">&rarr;</span></span>
+          </div>
+        </a>
+    </div>
+  </section>
+
+  <!-- FEATURED SPECIES -->
+  <section id="featured-species" class="py-16 sm:py-24 bg-white border-y border-slate-200/80 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#2D6A4F]">From the Field</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Photo Highlights</h2>
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <figure class="bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90">
+            <img src="images/home/003.jpg" alt="Species 3" loading="lazy" class="w-full aspect-[3/2] object-cover">
+            <figcaption class="px-5 py-3 text-sm font-semibold text-slate-700">Grass Yellow Puddling</figcaption>
+          </figure>
+          <figure class="bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90">
+            <img src="images/home/004.jpg" alt="Species 4" loading="lazy" class="w-full aspect-[3/2] object-cover">
+            <figcaption class="px-5 py-3 text-sm font-semibold text-slate-700">Common Jester Nectering</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#2D6A4F]">Specimen Showcase</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Featured Species Gallery</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">Species with photographs of live butterflies from Bangladesh. Select any card to open its page with all photographs, recorded places and literature records.</p>
+        </div>
+        <div id="results-counter" class="text-sm font-semibold text-slate-500" aria-live="polite">Showing 24 of 24 species</div>
+      </div>
+      <div id="filter-pills" class="flex flex-wrap items-center gap-2 mb-8"><button type="button" data-fam-filter="All" aria-pressed="true" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors bg-[#1B4332] text-white shadow-sm">All Families</button><button type="button" data-fam-filter="papilionidae" aria-pressed="false" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors bg-[#FAFAF9] text-slate-700 border border-slate-200 hover:bg-emerald-50 hover:text-[#1B4332]">Papilionidae</button><button type="button" data-fam-filter="riodinidae" aria-pressed="false" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors bg-[#FAFAF9] text-slate-700 border border-slate-200 hover:bg-emerald-50 hover:text-[#1B4332]">Riodinidae</button></div>
+      <div id="species-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article data-fam="papilionidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/pap/atrophaneura-varuna-astorion.html" class="absolute inset-0 z-10" aria-label="Common Batwing — Atrophaneura varuna astorion"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/pap/p02a.jpg" alt="Common Batwing (Atrophaneura varuna astorion)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Papilionidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>1</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Common Batwing</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Atrophaneura varuna astorion</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Moulavibazar, Habiganj, Rangamati, Chattogram</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="papilionidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/pap/graphium-agamemnon-agamemnon.html" class="absolute inset-0 z-10" aria-label="Tailed Jay — Graphium agamemnon agamemnon"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/pap/p03a.jpg" alt="Tailed Jay (Graphium agamemnon agamemnon)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Papilionidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>2</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Tailed Jay</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Graphium agamemnon agamemnon</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Rangamati, Chuadanga, Bandarban, Chattagram, Cox’s Bazar, Cumilla, Dhaka, Gazipur, Habiganj, Khulna, Kishorganj, Kushtia, Moulvibazar, Pabna, Tangail</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="papilionidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/pap/graphium-doson-axion.html" class="absolute inset-0 z-10" aria-label="Common Jay — Graphium doson axion"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/pap/p05a.jpg" alt="Common Jay (Graphium doson axion)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Papilionidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>2</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Common Jay</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Graphium doson axion</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Rangamati, Rangamati, Chuadanga, Bandarban, Chattagram, Rajshahi, Dhaka, Gazipur, Habiganj, Kishorganj, Moulvibazar, Tangail, Kushtia</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="papilionidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/pap/graphium-nomius.html" class="absolute inset-0 z-10" aria-label="Spot Swordtail — Graphium nomius"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/pap/p10a.jpg" alt="Spot Swordtail (Graphium nomius)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Papilionidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>2</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Spot Swordtail</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Graphium nomius</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Rangamati, Chuadanga, Bandarban, Chattogram, Dhaka, Gazipur, Rajshahi</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="papilionidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/pap/graphium-sarpedon-sarpedon.html" class="absolute inset-0 z-10" aria-label="Common Bluebottle — Graphium sarpedon sarpedon"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/pap/p11a.jpg" alt="Common Bluebottle (Graphium sarpedon sarpedon)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Papilionidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>2</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Common Bluebottle</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Graphium sarpedon sarpedon</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Rangamati, Chattagram, Cox’s Bazar, Dhaka, Habiganj, Moulvibazar.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="papilionidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/pap/graphium-xenocles-xenocles.html" class="absolute inset-0 z-10" aria-label="Great Zebra — Graphium xenocles xenocles"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/pap/p12a.jpg" alt="Great Zebra (Graphium xenocles xenocles)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Papilionidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>2</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Great Zebra</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Graphium xenocles xenocles</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Moulavibazar, Chattogram, Rangamati</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="papilionidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/pap/lamproptera-curius-curius.html" class="absolute inset-0 z-10" aria-label="White Dragontail — Lamproptera curius curius"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/pap/p13a.jpg" alt="White Dragontail (Lamproptera curius curius)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Papilionidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>2</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">White Dragontail</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Lamproptera curius curius</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Moulavibazar, Chattogram, Rangamati, Bandarban, Cox&#x27;s Bazar</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="papilionidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/pap/losaria-coon.html" class="absolute inset-0 z-10" aria-label="Common Clubtail — Losaria coon"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/pap/p14a.jpg" alt="Common Clubtail (Losaria coon)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Papilionidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>2</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Common Clubtail</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Losaria coon</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Moulavibazar, Rangamati, Bandarban</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="papilionidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/pap/pachliopta-aristolochiae-aristolochiae.html" class="absolute inset-0 z-10" aria-label="Common Rose — Pachliopta aristolochiae aristolochiae"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/pap/p15a.jpg" alt="Common Rose (Pachliopta aristolochiae aristolochiae)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Papilionidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>2</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Common Rose</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Pachliopta aristolochiae aristolochiae</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Moulavibazar, Rangamati, Bandarban, Chuadanga, Cox&#x27;s Bazar, Kushtia, Bogura, Faridpur, Gaipur, Khulna, Habiganj, Rajshahi, Chapainawabganj</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="papilionidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/pap/pachliopta-hector.html" class="absolute inset-0 z-10" aria-label="Crimson Rose — Pachliopta hector"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/pap/p16a.jpg" alt="Crimson Rose (Pachliopta hector)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Papilionidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>2</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Crimson Rose</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Pachliopta hector</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Khulna, Habiganj, Dhaka, Cox&#x27;s Bazar, Chattogram</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="papilionidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/pap/papilio-bianor-gladiator.html" class="absolute inset-0 z-10" aria-label="Common Peacock — Papilio bianor gladiator"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/pap/p17a.jpg" alt="Common Peacock (Papilio bianor gladiator)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Papilionidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>1</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Common Peacock</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Papilio bianor gladiator</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Moulvibazar, Sylhet</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="papilionidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/pap/papilio-castor-castor.html" class="absolute inset-0 z-10" aria-label="Common Raven — Papilio castor castor"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/pap/p18a.jpg" alt="Common Raven (Papilio castor castor)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Papilionidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>6</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Common Raven</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Papilio castor castor</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Rangamati, Bandarban, Cox’s Bazar, Sylhet</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="papilionidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/pap/papilio-chaon.html" class="absolute inset-0 z-10" aria-label="Yellow Helen — Papilio chaon"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/pap/p19a.jpg" alt="Yellow Helen (Papilio chaon)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Papilionidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>2</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Yellow Helen</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Papilio chaon</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Rangamati, Cox&#x27;s Bazar, Bandarban, Chattogram, Gazipur, Moulvibazar</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="papilionidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/pap/papilio-clytia.html" class="absolute inset-0 z-10" aria-label="Common Mime — Papilio clytia"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/pap/p20a.jpg" alt="Common Mime (Papilio clytia)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Papilionidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>5</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Common Mime</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Papilio clytia</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Rangamati, Bandarban, Cox’s Bazar, Sylhet, Chuadanga, Moulvibazar, Chattagram, Dhaka, Habiganj, Kushtia, Bogura, Faridpur, Gaipur, Khulna, Habiganj, Rajshahi, Chapainawabganj, Jhenaidah</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="papilionidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/pap/papilio-demoleus-demoleus.html" class="absolute inset-0 z-10" aria-label="Lime Swallowtail — Papilio demoleus demoleus"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/pap/p21a.jpg" alt="Lime Swallowtail (Papilio demoleus demoleus)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Papilionidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>2</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Lime Swallowtail</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Papilio demoleus demoleus</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Rangamati, Bandarban, Cox’s Bazar, Sylhet, Chuadanga, Moulvibazar, Chattagram, Dhaka, Habiganj, Kushtia, Bogura, Faridpur, Gaipur, Khulna, Habiganj, Rajshahi, Chapainawabganj, Jhenaidah</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="papilionidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/pap/papilio-crino.html" class="absolute inset-0 z-10" aria-label="Common Banded Peacock — Papilio crino"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/pap/p22a.jpg" alt="Common Banded Peacock (Papilio crino)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Papilionidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>1</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Common Banded Peacock</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Papilio crino</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Khulna</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="papilionidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/pap/papilio-helenus-helenus.html" class="absolute inset-0 z-10" aria-label="Red Helen — Papilio helenus helenus"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/pap/p24a.jpg" alt="Red Helen (Papilio helenus helenus)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Papilionidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>4</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Red Helen</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Papilio helenus helenus</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Rangamati, Cox&#x27;s Bazar, Bandarban, Chattogram, Gazipur, Moulvibazar, Dhaka, Sylhet</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="papilionidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/pap/papilio-agenor.html" class="absolute inset-0 z-10" aria-label="Grand Mormon — Papilio agenor"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/pap/p25a.jpg" alt="Grand Mormon (Papilio agenor)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Papilionidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>8</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Grand Mormon</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Papilio agenor</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Rangamati, Bandarban, Cox’s Bazar, Sylhet, Chuadanga, Moulvibazar, Chattagram, Dhaka, Habiganj, Kushtia, Bogura, Faridpur, Gaipur, Khulna, Habiganj, Rajshahi, Chapainawabganj, Jhenaidah</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="papilionidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/pap/papilio-polytes-romulus.html" class="absolute inset-0 z-10" aria-label="Common Mormon — Papilio polytes romulus"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/pap/p28a.jpg" alt="Common Mormon (Papilio polytes romulus)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Papilionidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>4</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Common Mormon</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Papilio polytes romulus</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Widely Distributed</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="papilionidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/pap/pathysa-antipathes-pompilius.html" class="absolute inset-0 z-10" aria-label="Five-Bar Swordtail — Pathysa antipathes pompilius"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/pap/p30a.jpg" alt="Five-Bar Swordtail (Pathysa antipathes pompilius)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Papilionidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>2</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Five-Bar Swordtail</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Pathysa antipathes pompilius</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Rangamati, Bandarban, Chattogram, Dhaka, Cox&#x27;s Bazar</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="papilionidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/pap/troides-helena-cerberus.html" class="absolute inset-0 z-10" aria-label="Common Birdwing — Troides helena cerberus"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/pap/p32a.jpg" alt="Common Birdwing (Troides helena cerberus)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Papilionidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>2</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Common Birdwing</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Troides helena cerberus</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Sherpur, Dhaka, Gazipur, Moulavibazar, Chuadanga, Habiganj, Sylhet, Chattogram, Cox&quot;s Bazar, Rangamati</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="riodinidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/rio/rs/abisara-echerius-suffusa.html" class="absolute inset-0 z-10" aria-label="Palm Judy — Abisara echerius suffusa"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/rio/rs/ri/r03a.png" alt="Palm Judy (Abisara echerius suffusa)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Riodinidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>2</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Palm Judy</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Abisara echerius suffusa</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Dhaka, Tangail, Habiganj, Chuadanga, Barisal, Sherpur, Dinajpur</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="riodinidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/rio/rs/taxila-haquinus-fasciata.html" class="absolute inset-0 z-10" aria-label="Harlequin — Taxila haquinus fasciata"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/rio/rs/ri/r04a.png" alt="Harlequin (Taxila haquinus fasciata)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Riodinidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>1</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Harlequin</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Taxila haquinus fasciata</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Moulvibazar, Cox&#x27;s Bazar</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+          <article data-fam="riodinidae" class="group relative bg-[#FAFAF9] rounded-3xl overflow-hidden border border-slate-200/90 hover:bg-white hover:shadow-md hover:border-[#1B4332]/40 transition-all duration-200 flex flex-col">
+            <a href="species/rio/rs/zemeros-flegyas-flegyas.html" class="absolute inset-0 z-10" aria-label="Punchinello — Zemeros flegyas flegyas"></a>
+            <div class="relative aspect-[3/2] bg-slate-100 overflow-hidden">
+              <img src="species/rio/rs/ri/r05a.png" alt="Punchinello (Zemeros flegyas flegyas)" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1B4332] border border-emerald-200/80 shadow-sm">Riodinidae</span>
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-800"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zM15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>6</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1B4332] transition-colors">Punchinello</h3>
+                <p class="text-sm text-[#2D6A4F] font-medium mt-0.5"><em class="italic">Zemeros flegyas flegyas</em></p>
+                <p class="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed"><span class="font-semibold text-slate-600">Recorded:</span> Moulvibazar, Rangamati, Chattogram, Gazipur, Habiganj</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1B4332]">
+                <span>View photographs &amp; records</span><svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </div>
+            </div>
+          </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITATION + AUTHOR -->
+  <section id="citation" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <div class="lg:col-span-7 bg-[#1B4332] text-white rounded-3xl p-7 sm:p-9 shadow-sm flex flex-col justify-between relative overflow-hidden">
+        <div class="pointer-events-none absolute -right-12 -bottom-12 w-48 h-48 rounded-full bg-[#2D6A4F]/60 blur-2xl"></div>
+        <div class="relative">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-[#D8F3DC] text-xs font-semibold tracking-wide uppercase mb-4">Academic Reference</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold">How to Cite This Website</h2>
+          <p class="text-sm sm:text-base text-emerald-100/90 mt-2">Researchers, students, and biodiversity contributors referencing this checklist may use the following citation format:</p>
+          <div id="citation-box" class="mt-5 p-4 sm:p-5 rounded-2xl bg-[#122E22]/80 border border-white/15 text-sm sm:text-base leading-relaxed text-white/95 font-mono break-words">Shihan, T. R. (2015&ndash;2026). <span class="italic">A Checklist of Butterflies of Bangladesh (ACBB)</span>. Available at: https://acbb.site/</div>
+        </div>
+        <div class="relative mt-6 flex flex-wrap items-center justify-between gap-4">
+          <span class="text-xs text-emerald-200/80">Open Access &bull; Verified Taxonomic Checklist</span>
+          <button type="button" id="copy-citation-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-[#1B4332] text-sm font-bold hover:bg-[#D8F3DC] transition-colors shadow-sm"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg><span id="copy-btn-text">Copy Citation</span></button>
+        </div>
+      </div>
+      <div class="lg:col-span-5 bg-white rounded-3xl p-7 sm:p-9 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-[#1B4332] text-xs font-bold uppercase tracking-wide mb-4">Author &amp; Maintainer</span>
+          <h3 class="font-display text-2xl font-extrabold text-slate-900">TR Shihan</h3>
+          <p class="text-sm font-medium text-[#2D6A4F] mt-0.5">Wildlife Researcher &amp; Lepidopterist</p>
+          <p class="text-sm sm:text-base text-slate-600 mt-4 leading-relaxed">Curated and maintained by <strong>TR Shihan</strong> since 2015, ACBB serves as a dedicated digital archive documenting the diversity, distribution, and field behavior of butterflies across Bangladesh's ecosystems.</p>
+        </div>
+        <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <span>Database Established: <strong class="text-slate-800">2015</strong></span>
+          <span>Status: <strong class="text-[#1B4332]">Actively Maintained</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="contact" class="bg-slate-900 text-slate-300 pt-16 pb-10 border-t border-slate-800 no-print">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+      <div class="md:col-span-5">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-9 h-9 rounded-xl bg-[#2D6A4F] flex items-center justify-center"><svg class="w-5 h-5 text-[#D8F3DC]" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 14C13.5 8.5 7 5 4.5 8.5C2.5 11.3 5.5 15.5 10.5 16.5C6.5 17.5 4.5 21 6.5 23.5C8.5 26 13.5 23 15.5 18.5" fill="currentColor" fill-opacity="0.92"/><path d="M16 14C18.5 8.5 25 5 27.5 8.5C29.5 11.3 26.5 15.5 21.5 16.5C25.5 17.5 27.5 21 25.5 23.5C23.5 26 18.5 23 16.5 18.5" fill="currentColor" fill-opacity="0.92"/></svg></div>
+          <div>
+            <div class="font-display text-base font-extrabold text-white">ACBB &bull; acbb.site</div>
+            <div class="text-xs text-slate-400">A Checklist of Butterflies of Bangladesh</div>
+          </div>
+        </div>
+        <p class="text-sm text-slate-400 leading-relaxed mb-5 max-w-md">Your comments and taxonomic updates are welcome. We look forward to hearing from you.</p>
+        <a href="mailto:contact@acbb.site" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2D6A4F] hover:bg-[#1B4332] text-white text-sm font-semibold transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><span>contact@acbb.site</span></a>
+      </div>
+      <div class="md:col-span-4">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Taxonomic Families</h4>
+        <ul class="grid grid-cols-2 gap-y-2.5 gap-x-4 text-sm"><li><a href="Families/papilionidae.html" class="hover:text-[#D8F3DC] transition-colors">Papilionidae</a></li><li><a href="Families/pieridae.html" class="hover:text-[#D8F3DC] transition-colors">Pieridae</a></li><li><a href="Families/nymphalidae.html" class="hover:text-[#D8F3DC] transition-colors">Nymphalidae</a></li><li><a href="Families/riodinidae.html" class="hover:text-[#D8F3DC] transition-colors">Riodinidae</a></li><li><a href="Families/lycaenidae.html" class="hover:text-[#D8F3DC] transition-colors">Lycaenidae</a></li><li><a href="Families/hesperiidae.html" class="hover:text-[#D8F3DC] transition-colors">Hesperiidae</a></li></ul>
+      </div>
+      <div class="md:col-span-3">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Resources</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="index.html" class="hover:text-[#D8F3DC] transition-colors">Home</a></li>
+          <li><a href="complete-checklist.html" class="hover:text-[#D8F3DC] transition-colors">Complete Checklist</a></li>
+          <li><a href="butterflies-of-bangladesh-checklist.pdf" target="_blank" rel="noopener" class="hover:text-[#D8F3DC] transition-colors">Checklist PDF (2015)</a></li>
+          <li><a href="index.html#citation" class="hover:text-[#D8F3DC] transition-colors">How to Cite</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <p>A Checklist of Butterflies of Bangladesh. Copyright &copy; 2015&ndash;2026 <span class="text-slate-300 font-semibold">TR Shihan</span></p>
+      <p>Academic Biodiversity Reference &bull; Bangladesh</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/acbb.js" defer></script>
 </body>
 </html>
